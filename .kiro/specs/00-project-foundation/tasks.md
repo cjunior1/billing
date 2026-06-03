@@ -6,7 +6,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
 
 ---
 
-- [ ] 1. Initialize Go module and directory skeleton
+- [x] 1. Initialize Go module and directory skeleton
   - Run `go mod init github.com/cjunior1/billing` at the project root
   - Create all top-level directories: `cmd/ingress/`, `cmd/engine/`, `cmd/admin/`, `internal/`, `pkg/`, `db/migrations/`, `docs/`
   - Create all `internal/` subdirectories following the Clean Architecture layout: `domain/entity/`, `domain/valueobject/`, `domain/repository/`, `usecase/product/`, `usecase/tariff/`, `usecase/ingress/`, `usecase/engine/`, `usecase/dlq/`, `adapter/http/handler/`, `adapter/http/middleware/`, `adapter/http/response/`, `adapter/nats/publisher/`, `adapter/nats/subscriber/`, `adapter/repository/postgres/`, `adapter/repository/redis/`, `infrastructure/postgres/`, `infrastructure/redis/`, `infrastructure/nats/`, `infrastructure/httpserver/`
@@ -15,7 +15,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
   - Verify `go build ./...` succeeds on the empty module
   - _Requirements: REQ-01_
 
-- [ ] 2. Add and pin all project dependencies in go.mod
+- [x] 2. Add and pin all project dependencies in go.mod
   - Add all required dependencies with exact versions:
     - `github.com/google/uuid v1.6.0`
     - `github.com/shopspring/decimal v1.4.0`
@@ -29,7 +29,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
   - Verify no `latest` or open version ranges exist in `go.mod`
   - _Requirements: REQ-01_
 
-- [ ] 3. Implement the `pkg/config` loader
+- [x] 3. Implement the `pkg/config` loader
   - Create `pkg/config/loader.go` with a generic `Load[T any](cfg *T) error` function
   - Use struct field tags `env:"VAR_NAME"`, `default:"value"`, and `required:"true"` to drive loading
   - Implement reflection-based env var reading: for each exported field, read the corresponding env var; apply default if env var is absent; return a descriptive error listing all missing required vars
@@ -37,7 +37,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
   - Write unit tests in `pkg/config/loader_test.go` covering: all required vars present, missing required var returns error with var name, default applied when env var absent, invalid int value returns parse error
   - _Requirements: REQ-03_
 
-- [ ] 4. Implement the `pkg/logger` package
+- [x] 4. Implement the `pkg/logger` package
   - Create `pkg/logger/logger.go` with `func New(serviceName, level string) *slog.Logger` that returns a JSON-format `slog.Logger` with `service` attribute pre-set
   - Implement `func FromContext(ctx context.Context) *slog.Logger` that retrieves a logger stored in context, falling back to `slog.Default()`
   - Implement `func WithTraceID(ctx context.Context, traceID string) context.Context` that stores a logger enriched with `trace_id` into the context
@@ -46,7 +46,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
   - Write unit tests verifying: JSON output format, `service` field present, `trace_id` propagated via context, unknown log level defaults to info
   - _Requirements: REQ-04_
 
-- [ ] 5. Define all domain entities in `internal/domain/entity/`
+- [x] 5. Define all domain entities in `internal/domain/entity/`
   - Create `product.go` with `ProductStatus` type, `active`/`inactive` constants, and `Product` struct (fields: `ID uuid.UUID`, `Name string`, `Description string`, `ExternalCode string`, `Status ProductStatus`, `CreatedAt time.Time`, `UpdatedAt time.Time`)
   - Create `tariff.go` with `TariffStatus` type, `active`/`inactive` constants, `Tariff` struct (fields: `ID`, `ProductID`, `Formula string`, `Description string`, `ValidFrom time.Time`, `ValidTo *time.Time`, `Status TariffStatus`, `Tiers []VolumeTier`, `CreatedAt`, `UpdatedAt`), and `VolumeTier` struct (fields: `ID`, `TariffID`, `MinQty decimal.Decimal`, `MaxQty *decimal.Decimal`, `UnitPrice decimal.Decimal`, `CreatedAt`)
   - Create `lookup.go` with `LookupTable` struct (fields: `ID`, `Name string`, `Description string`, `CreatedAt`, `UpdatedAt`) and `LookupEntry` struct (fields: `ID`, `LookupTableID`, `Key string`, `Value string`, `CreatedAt`)
@@ -54,7 +54,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
   - Verify the `entity` package imports only `time`, `github.com/google/uuid`, and `github.com/shopspring/decimal` — no other imports
   - _Requirements: REQ-06_
 
-- [ ] 6. Define value objects in `internal/domain/valueobject/`
+- [x] 6. Define value objects in `internal/domain/valueobject/`
   - Create `money.go` with unexported `Money` struct holding `amount decimal.Decimal` and `currency string`
   - Implement `func NewMoney(amount decimal.Decimal, currency string) (Money, error)` that returns `ErrNegativeAmount` if `amount.IsNegative()` and `ErrMissingCurrency` if `currency == ""`
   - Implement read-only accessor methods: `Amount() decimal.Decimal`, `Currency() string`
@@ -63,7 +63,7 @@ Implementation tasks for spec `00-project-foundation`. Complete these tasks in o
   - Write unit tests covering: valid construction, negative amount rejected, empty currency rejected, Add with matching currencies, Add with mismatched currencies returns error
   - _Requirements: REQ-06_
 
-- [ ] 7. Define all domain errors in `internal/domain/errors.go`
+- [x] 7. Define all domain errors in `internal/domain/errors.go`
   - Define sentinel errors using `errors.New(...)` for all error cases listed in the design: `ErrProductNotFound`, `ErrTariffNotFound`, `ErrUsageEventNotFound`, `ErrInvalidFormula`, `ErrOverlappingTariff`, `ErrInvalidTierRange`, `ErrNegativeAmount`, `ErrMissingCurrency`, `ErrNoActiveTariff`, `ErrUnresolvedVariable`, `ErrFormulaEvaluation`, `ErrDuplicateEvent`, `ErrCacheMiss`
   - Verify all errors are in the `domain` package (not a sub-package) so they can be imported by any layer
   - Write a unit test that verifies `errors.Is` works correctly for each sentinel error when wrapped with `fmt.Errorf("context: %w", err)`

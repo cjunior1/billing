@@ -1,0 +1,28 @@
+=== RUN   TestNewMoney_ValidConstruction
+=== RUN   TestNewMoney_ValidConstruction/zero_amount
+=== RUN   TestNewMoney_ValidConstruction/positive_integer
+=== RUN   TestNewMoney_ValidConstruction/positive_decimal
+=== RUN   TestNewMoney_ValidConstruction/large_amount
+--- PASS: TestNewMoney_ValidConstruction (0.00s)
+    --- PASS: TestNewMoney_ValidConstruction/zero_amount (0.00s)
+    --- PASS: TestNewMoney_ValidConstruction/positive_integer (0.00s)
+    --- PASS: TestNewMoney_ValidConstruction/positive_decimal (0.00s)
+    --- PASS: TestNewMoney_ValidConstruction/large_amount (0.00s)
+=== RUN   TestNewMoney_NegativeAmountRejected
+--- PASS: TestNewMoney_NegativeAmountRejected (0.00s)
+=== RUN   TestNewMoney_EmptyCurrencyRejected
+--- PASS: TestNewMoney_EmptyCurrencyRejected (0.00s)
+=== RUN   TestMoney_Add_MatchingCurrencies
+--- PASS: TestMoney_Add_MatchingCurrencies (0.00s)
+=== RUN   TestMoney_Add_MismatchedCurrenciesReturnsError
+--- PASS: TestMoney_Add_MismatchedCurrenciesReturnsError (0.00s)
+=== RUN   TestMoney_String
+=== RUN   TestMoney_String/simple_decimal
+=== RUN   TestMoney_String/integer_amount
+=== RUN   TestMoney_String/zero
+--- PASS: TestMoney_String (0.00s)
+    --- PASS: TestMoney_String/simple_decimal (0.00s)
+    --- PASS: TestMoney_String/integer_amount (0.00s)
+    --- PASS: TestMoney_String/zero (0.00s)
+PASS
+ok  	github.com/cjunior1/billing/internal/domain/valueobject	0.003s
